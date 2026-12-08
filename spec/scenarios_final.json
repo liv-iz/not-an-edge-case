@@ -126,7 +126,8 @@
       "account_name": "Doces Olivia",
       "bank": "Nubank",
       "cpf_masked": "•••.274.615-••",
-      "new_payee": false,
+      "new_payee": true,
+      "remember_payee": true,
       "expected": "pay",
       "amount_chips": [
         3,

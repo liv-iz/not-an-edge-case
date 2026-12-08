@@ -357,7 +357,7 @@ function findByDigits(d) {
   let k = d;
   if (k.length === 13 && k.startsWith('55')) k = k.slice(2);
   const sc = (DATA.scenarios || []).find((s) => digits(s.key_digits || s.key_display) === k);
-  if (sc) return { name: sc.account_name, bank: sc.bank || '', cpf: sc.cpf_masked || '', key: sc.key_display || d, keyDigits: k, known: sc.new_payee === false, newPayee: sc.new_payee !== false, scenario: sc.id };
+  if (sc) { const known = sc.new_payee === false || paidBefore(sc); return { name: sc.account_name, bank: sc.bank || '', cpf: sc.cpf_masked || '', key: sc.key_display || d, keyDigits: k, known, newPayee: !known, scenario: sc.id }; }
   const c = contactsList().find((x) => digits(x.key_digits || x.key_display) === k);
   if (c) return contactPayee(c);
   return null;
@@ -817,9 +817,13 @@ function trialRow(outcome) {
     ua: navigator.userAgent
   };
 }
+// Exhibition: a payee with remember_payee counts as known on this phone once it has been paid (only this browser remembers it).
+const paidKey = (sc) => 'nae_paid_' + sc.id;
+function paidBefore(sc) { if (!sc.remember_payee) return false; try { return localStorage.getItem(paidKey(sc)) === '1'; } catch (e) { return false; } }
 async function endTrial(outcome) {
   if (st.ended) return;
   st.ended = true; st.outcome = outcome;
+  if (outcome === 'paid' && st.payee && st.payee.scenario) { const sc = (DATA.scenarios || []).find((s) => s.id === st.payee.scenario); if (sc && sc.remember_payee) try { localStorage.setItem(paidKey(sc), '1'); } catch (e) {} }
   ev('end', { outcome });
   setStep(st.step);
   if (st.logged) return;
