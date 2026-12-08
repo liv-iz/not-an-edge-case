@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <!-- Phone whose files are locked: same flat style and palette as banco.png (blue body, yellow coin colour for the lock). -->
+  <rect x="130" y="52" width="220" height="380" rx="34" fill="#2F6FE0" stroke="#1C4DB8" stroke-width="12"/>
+  <rect x="152" y="96" width="176" height="282" rx="10" fill="#EAF1FF"/>
+  <rect x="210" y="70" width="60" height="10" rx="5" fill="#1C4DB8"/>
+  <circle cx="240" cy="404" r="11" fill="#EAF1FF"/>
+  <!-- files behind the lock -->
+  <path d="M174 128h50l14 14v56h-64z" fill="#fff" stroke="#9DB6E8" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M256 128h50l14 14v56h-64z" fill="#fff" stroke="#9DB6E8" stroke-width="6" stroke-linejoin="round"/>
+  <!-- padlock -->
+  <path d="M196 262v-30a44 44 0 0 1 88 0v30" fill="none" stroke="#E09A00" stroke-width="18" stroke-linecap="round"/>
+  <rect x="172" y="254" width="136" height="104" rx="18" fill="#FFC83D" stroke="#E09A00" stroke-width="10"/>
+  <circle cx="240" cy="296" r="13" fill="#B97700"/>
+  <rect x="233" y="300" width="14" height="30" rx="7" fill="#B97700"/>
+</svg>

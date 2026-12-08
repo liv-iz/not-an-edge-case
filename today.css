@@ -1,0 +1,111 @@
+/* today.html: Itaú today (baseline for the 24 Nov test). Self-contained; does not use style.css. */
+:root { --orange:#FF6200; --bg:#F1F2F4; --ink:#1A1A1A; --ink2:#4D4D4D; --line:#E1E3E8; --green:#0B5B38; --blue:#106EB0; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:#2b2b2b; font-family:Inter, "Segoe UI", system-ui, sans-serif; color:var(--ink); overflow:hidden; }
+#stage { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+.ph { position:absolute; left:0; top:0; width:360px; height:800px; transform-origin:0 0; background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 2px 18px rgba(0,0,0,.35); user-select:none; -webkit-user-select:none; }
+.scr { position:absolute; inset:0; background:#fff; }
+.scr.grey { background:var(--bg); }
+.bg { position:absolute; left:0; top:0; width:360px; height:800px; display:block; pointer-events:none; }
+button { font-family:inherit; cursor:pointer; touch-action:manipulation; }
+input { font-family:inherit; user-select:text; -webkit-user-select:text; }
+.hit { position:absolute; border:0; background:transparent; padding:0; border-radius:16px; }
+.hit:active { background:rgba(0,0,0,.08); }
+/* Home: name patch over the screenshot's own name (the participant is Lúcia) */
+.namepatch { position:absolute; left:19px; top:60px; width:120px; height:32px; background:var(--orange); }
+.namepatch .av { position:absolute; left:2px; top:2px; width:28px; height:28px; border-radius:50%; background:#F1F2F4; color:#1a1a1a; font-size:12px; font-weight:500; display:flex; align-items:center; justify-content:center; }
+.namepatch .nm { position:absolute; left:37px; top:4px; color:#fff; font-size:15px; font-weight:600; }
+/* top bar */
+.top { position:absolute; left:0; right:0; top:0; height:96px; }
+.top .back, .top .close { position:absolute; top:44px; width:44px; height:44px; border:0; background:transparent; padding:10px; border-radius:22px; }
+.top .back { left:8px; } .top .close { right:8px; }
+.top svg { width:24px; height:24px; display:block; }
+.top .ttl { position:absolute; left:0; right:0; top:54px; text-align:center; font-size:16px; font-weight:600; pointer-events:none; }
+h1.h { position:absolute; left:20px; right:20px; top:104px; margin:0; font-size:24px; line-height:30px; font-weight:600; }
+.sub { position:absolute; left:20px; right:20px; font-size:16px; color:var(--ink2); line-height:22px; }
+.field { position:absolute; left:20px; width:320px; height:56px; border:0; border-bottom:2px solid var(--line); padding:0 2px; font-size:20px; color:var(--ink); background:transparent; border-radius:0; }
+.field:focus { outline:none; border-bottom-color:var(--orange); }
+.field::placeholder { font-size:15px; color:#9AA0A8; }
+.link { position:absolute; border:0; background:transparent; color:var(--blue); font-size:16px; font-weight:600; padding:8px 0; }
+.pri { position:absolute; left:20px; width:320px; height:56px; border-radius:28px; border:0; background:var(--orange); color:#fff; font-size:18px; font-weight:600; top:716px; }
+.pri:active { filter:brightness(.92); }
+.err { position:absolute; left:20px; right:20px; font-size:15px; font-weight:600; color:#a40000; }
+.rows { position:absolute; left:20px; right:20px; }
+.row { border-bottom:1px solid var(--line); padding:12px 0; }
+.row .l { font-size:14px; color:var(--ink2); line-height:18px; }
+.row .v { font-size:18px; line-height:24px; font-weight:500; margin-top:2px; overflow-wrap:anywhere; }
+.row.inline { display:flex; justify-content:space-between; align-items:center; }
+.row.inline .v { margin:0; }
+.toggle { width:48px; height:28px; border-radius:14px; border:0; background:#C9CCD2; position:relative; padding:0; }
+.toggle::after { content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:left .15s; }
+.toggle.on { background:var(--orange); } .toggle.on::after { left:23px; }
+.amt { position:absolute; left:20px; width:320px; top:214px; display:flex; align-items:center; border-bottom:2px solid var(--line); height:64px; }
+.amt:focus-within { border-bottom-color:var(--orange); }
+.amt span { font-size:24px; font-weight:600; color:var(--ink2); margin-right:8px; }
+.amt input { flex:1; border:0; font-size:32px; font-weight:600; height:60px; background:transparent; min-width:0; }
+.amt input:focus { outline:none; }
+.msgbtn { border:0; background:transparent; color:var(--blue); font-size:16px; font-weight:600; padding:0; }
+/* password */
+.dots { position:absolute; left:0; right:0; top:210px; display:flex; justify-content:center; gap:16px; }
+.dots i { width:18px; height:18px; border-radius:50%; border:2px solid var(--ink2); display:block; }
+.dots i.f { background:var(--ink); border-color:var(--ink); }
+.pad { position:absolute; left:20px; width:320px; top:400px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.pad button { height:64px; border:0; border-radius:14px; background:var(--bg); font-size:26px; font-weight:500; color:var(--ink); }
+.pad button:active { background:#dfe1e5; }
+.pad button.blank { visibility:hidden; }
+/* copied-key bottom sheet */
+.shade { position:absolute; inset:0; background:rgba(0,0,0,.45); }
+.sheet { position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:24px 24px 0 0; padding:14px 20px 28px; }
+.sheet .grab { width:40px; height:4px; border-radius:2px; background:#C9CCD2; margin:0 auto 18px; }
+.sheet .q { font-size:20px; line-height:26px; font-weight:600; }
+.sheet .k { font-size:22px; font-weight:600; margin:10px 0 22px; overflow-wrap:anywhere; }
+.sheet .pri2 { width:100%; height:56px; border-radius:28px; border:0; background:var(--orange); color:#fff; font-size:18px; font-weight:600; }
+.sheet .sec2 { width:100%; height:52px; border:0; background:transparent; color:var(--orange); font-size:17px; font-weight:600; margin-top:6px; }
+/* done */
+.check { position:absolute; left:20px; top:104px; width:56px; height:56px; }
+.donecard { position:absolute; left:16px; right:16px; top:236px; background:#fff; border-radius:20px; padding:10px 16px; }
+.toast { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); background:rgba(0,0,0,.75); color:#fff; padding:8px 14px; border-radius:16px; font-size:13px; pointer-events:none; opacity:0; transition:opacity .2s; }
+.toast.on { opacity:1; }
+.fatal { color:#fff; padding:24px; font-size:18px; }
+
+/* review and success screens after the real app's layout (28 Nov) */
+h1.h.rv { font-weight:700; font-size:25px; }
+.tiles { position:absolute; left:20px; right:20px; display:flex; gap:8px; }
+.tile { flex:0 0 96px; height:100px; background:var(--bg); border:0; border-radius:14px; padding:12px 10px; text-align:left; font-family:inherit; color:var(--ink); }
+.tile svg { width:24px; height:24px; display:block; margin-bottom:12px; }
+.tile .tl { font-size:14px; font-weight:600; line-height:18px; }
+.tile .tv { font-size:16px; font-weight:600; line-height:22px; }
+.rvlist { bottom:104px; overflow-y:auto; scrollbar-width:none; }
+.rvlist::-webkit-scrollbar { display:none; }
+.rvlist .row { padding:14px 4px; }
+.edit { border:0; background:transparent; font-size:16px; color:var(--ink); display:flex; align-items:center; gap:6px; padding:8px 0; }
+.edit svg { width:18px; height:18px; }
+.footline { position:absolute; left:0; right:0; top:700px; border-top:1px solid var(--line); }
+.pri.chevbtn { display:flex; align-items:center; justify-content:space-between; padding:0 22px 0 28px; border-radius:14px; }
+.pri.chevbtn svg { width:22px; height:22px; color:#fff; }
+.donex { position:absolute; right:12px; top:44px; width:44px; height:44px; border:0; background:transparent; padding:10px; }
+.donex svg { width:24px; height:24px; display:block; }
+.donetiles { position:absolute; left:16px; right:16px; display:flex; gap:12px; top:520px; }
+.dtile { flex:1; height:150px; background:#fff; border:0; border-radius:20px; padding:16px; text-align:left; font-family:inherit; font-size:17px; font-weight:600; color:#4a4a4a; display:flex; flex-direction:column; justify-content:space-between; }
+.dtile svg { width:30px; height:30px; }
+/* payee, amount, password after the real app (28 Nov) */
+.pyhead { position:absolute; left:20px; right:20px; top:108px; }
+.pyhead .l { font-size:16px; color:var(--ink2); }
+.pyhead .nm { font-size:26px; line-height:32px; font-weight:700; margin-top:4px; }
+.row .l.b { font-weight:700; color:#4a4a4a; font-size:16px; }
+.sub.vlabel { font-size:14px; font-weight:600; color:var(--ink2); }
+.sub.bal { display:flex; justify-content:space-between; align-items:center; font-size:15px; color:var(--ink); }
+.sub.bal svg { width:22px; height:22px; }
+.lock { position:absolute; left:0; right:0; top:104px; display:flex; justify-content:center; }
+.lock svg { width:52px; height:52px; }
+h1.h.pw { top:170px; text-align:center; font-weight:700; font-size:23px; }
+.sub.pw { top:212px; text-align:center; font-size:15px; color:var(--ink); }
+.dots.pw { top:292px; gap:12px; align-items:center; }
+.dots.pw i { width:14px; height:14px; border-width:1.5px; border-color:#8a8f98; }
+.dots.pw i.f { background:var(--ink); border-color:var(--ink); }
+.dots.pw .eye { margin-left:22px; display:flex; }
+.dots.pw .eye svg { width:22px; height:22px; }
+.kbd { position:absolute; left:0; right:0; bottom:0; height:300px; background:#E8ECF4; display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:62px; padding:28px 18px 24px; }
+.kbd button { border:0; background:transparent; font-size:30px; color:#1f2430; font-weight:400; }
+.kbd button:active { background:#d6dbe6; border-radius:24px; }
+.kbd button.ok { background:#D3E3FD; border-radius:24px; margin:8px 14px; font-size:24px; }

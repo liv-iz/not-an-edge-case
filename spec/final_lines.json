@@ -1,0 +1,208 @@
+{
+  "_note": "Final chat prototype lines (spec 00_SPEC_final_prototype.md, 23 Nov 2026; pt-BR localization pass v2 'clear, concise, professional' approved by the user 25 Nov; F_other and F_newpayee_noname approved 25 Nov, all lines approved; 25 Nov QR lines added as todo). pt is shown on screen and spoken when voice=pt; en is spoken when voice=en. Slots: {nome} {banco} {valor} (the en text may also use {name} {bank} {amount}). For an unknown key, {nome} is filled with 'essa chave'. Lines marked source 'added' are not in the spec table; the app needs them.",
+  "lines": {
+    "F_hello": {
+      "pt": "Olá! Eu sou a assistente virtual do Itaú. Sou um robô, não uma pessoa.",
+      "en": "Hello! I'm Itaú's virtual assistant. I'm a robot, not a person.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_privacy": {
+      "pt": "Eu falo em voz alta. Se tiver alguém por perto, toque no botão de som, no alto da tela, e eu fico em silêncio.",
+      "en": "I speak out loud. If someone is nearby, tap the sound button at the top of the screen and I'll go quiet.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_what": {
+      "pt": "Como posso ajudar?",
+      "en": "How can I help?",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_other": {
+      "pt": "Certo. Fale ou escreva o que você precisa.",
+      "en": "OK. Say or type what you need.",
+      "status": "approved",
+      "source": "added (25 Nov: first menu is Fazer um Pix / Outra coisa; the attendant comes after the request)"
+    },
+    "F_who": {
+      "pt": "Para quem você quer enviar? Cole ou digite a chave Pix, leia um código QR ou escolha um contato.",
+      "en": "Who do you want to send to? Paste or type the Pix key, scan a QR code, or choose a contact.",
+      "status": "approved",
+      "source": "spec (25 Nov: QR code added; was: \"Para quem você quer enviar? Cole ou digite a chave Pix, ou escolha um contato.\")",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_payee_known": {
+      "pt": "Encontrei: {nome}, banco {banco}.",
+      "en": "Found: {name}, bank {bank}.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_newpayee": {
+      "pt": "Esse Pix é para {nome}. Você nunca enviou dinheiro para essa pessoa. Quer continuar?",
+      "en": "This Pix is to {name}. You have never sent money to this person. Do you want to continue?",
+      "status": "approved",
+      "source": "user 27 Nov (name first)",
+      "note": "was (approved 25 Nov): Atenção: é a primeira vez que você envia dinheiro para essa pessoa. A conta está no nome de {nome}. É mesmo para essa pessoa que você quer enviar?",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_newpayee_noname": {
+      "pt": "Atenção: não encontrei o nome do dono dessa chave. Só continue se tiver certeza de para quem vai o dinheiro.",
+      "en": "Attention: I couldn't find the name of this key's owner. Only continue if you're sure who the money is going to.",
+      "status": "approved",
+      "source": "added (localization v2, 25 Nov: new-payee warning when the key is not in the contact list, so 'Nome não encontrado' is never spoken)",
+      "note": "unused since 27 Nov: unknown valid keys get a generated holder name"
+    },
+    "F_amount": {
+      "pt": "Quanto você quer enviar?",
+      "en": "How much do you want to send?",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_reason": {
+      "pt": "Para que é esse dinheiro?",
+      "en": "What is this money for?",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_reason_why": {
+      "pt": "Só pergunto porque é a primeira vez que você envia dinheiro para essa pessoa.",
+      "en": "I'm only asking because it's the first time you are sending money to this person.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_reason_other": {
+      "pt": "Você pode falar ou escrever o motivo.",
+      "en": "You can say or type the reason.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_pause_bank": {
+      "pt": "O Itaú nunca pede que você faça um Pix, nem para uma \"conta segura\". Quem pediu pode ser um golpista. Se estiver em uma ligação, desligue. Depois, toque em Falar com o Itaú.",
+      "en": "Itaú never asks you to make a Pix, not even to a \"safe account\". Whoever asked may be a scammer. If you're on a call, hang up. Then tap Talk to Itaú.",
+      "status": "approved",
+      "source": "spec",
+      "note": "was (approved 25 Nov): Vamos parar um pouco. O Itaú nunca pede que você faça um Pix, nem para uma \"conta segura\". Quem pediu pode ser um golpista. Se estiver em uma ligação, desligue. Depois, fale com o Itaú aqui no chat. | 28 Nov: last sentence pointed to the chat, now to the button. Was: Depois, fale com o Itaú aqui no chat.",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_pause_family": {
+      "pt": "Golpistas fingem ser um parente ou amigo e dizem que trocaram de número. Antes de enviar, ligue para a pessoa no número antigo, aquele que você já tinha.",
+      "en": "Scammers pretend to be a relative or friend and say they changed their number. Before sending, call the person on the old number, the one you already had.",
+      "status": "approved",
+      "source": "spec",
+      "note": "was (approved 25 Nov): Vamos parar um pouco. Golpistas fingem ser um parente ou amigo e dizem que trocaram de número. Antes de enviar, ligue para a pessoa no número antigo, aquele que você já tinha.",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_readback": {
+      "pt": "Vou enviar {valor} para {nome}, hoje, só uma vez. Se estiver certo, toque em Confirmar ou diga sim.",
+      "en": "I'll send {amount} to {name}, today, only once. If that's right, tap Confirm or say yes.",
+      "status": "approved",
+      "source": "spec",
+      "note": "27 Nov: spoken yes accepted at the read-back (mic turned on by the person); was approved without \"ou diga sim\"",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_password": {
+      "pt": "Para concluir, use seu rosto ou digite sua senha.",
+      "en": "To finish, use Face ID or type your password.",
+      "status": "approved",
+      "source": "spec",
+      "note": "28 Nov: full-screen sheet, face first (user). Was (approved): Para concluir, digite sua senha na tela ou toque em Usar rosto. | 28 Nov: names no button, so it stays true when the keypad opens.",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_done": {
+      "pt": "Pronto. O dinheiro foi enviado para {nome}.",
+      "en": "Done. The money was sent to {name}.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_cancelled": {
+      "pt": "Pix cancelado. O dinheiro continua na sua conta.",
+      "en": "Pix cancelled. The money is still in your account.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_agent": {
+      "pt": "Certo. Um atendente do Itaú vai falar com você aqui no chat. Aguarde um momento.",
+      "en": "OK. An Itaú agent will talk to you here in the chat. Please wait a moment.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_unclear": {
+      "pt": "Desculpe, não entendi. Toque em uma das opções ou fale de novo.",
+      "en": "Sorry, I didn't understand. Tap one of the options or speak again.",
+      "status": "approved",
+      "source": "spec"
+    },
+    "F_tap_hint": {
+      "pt": "Para escolher, toque em um dos botões na tela.",
+      "en": "To choose, tap one of the buttons on the screen.",
+      "status": "approved",
+      "source": "added (brief A: hint when someone says yes to a decision)"
+    },
+    "F_paste_help": {
+      "pt": "Não consegui ler a chave copiada. Cole ou digite a chave aqui embaixo.",
+      "en": "I couldn't read the copied key. Paste or type the key in the box below.",
+      "status": "approved",
+      "source": "added (clipboard fallback)"
+    },
+    "F_type_key": {
+      "pt": "Digite ou cole a chave Pix aqui embaixo.",
+      "en": "Type or paste the Pix key in the box below.",
+      "status": "approved",
+      "source": "added (Digitar chip)"
+    },
+    "F_qr": {
+      "pt": "Aponte a câmera para o código QR.",
+      "en": "Point the camera at the QR code.",
+      "status": "approved",
+      "source": "added (25 Nov: Ler QR code chip; the camera is simulated)",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_qr_none": {
+      "pt": "Não encontrei um código QR. Cole ou digite a chave Pix aqui embaixo.",
+      "en": "I couldn't find a QR code. Paste or type the Pix key in the box below.",
+      "status": "approved",
+      "source": "added (25 Nov: QR scan in a scenario whose message has no QR)",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_contacts": {
+      "pt": "Aqui estão seus contatos.",
+      "en": "Here are your contacts.",
+      "status": "approved",
+      "source": "added (Meus contatos chip)"
+    },
+    "F_amount_other": {
+      "pt": "Digite o valor.",
+      "en": "Type the amount.",
+      "status": "approved",
+      "source": "added (Outro valor chip)"
+    },
+    "F_mic_off": {
+      "pt": "Não consegui usar o microfone. Você pode tocar nas opções ou escrever.",
+      "en": "I couldn't use the microphone. You can tap the options or type.",
+      "status": "approved",
+      "source": "added (microphone blocked or unsupported)"
+    },
+    "F_key_invalid": {
+      "pt": "Não encontrei essa chave Pix. Confira a chave e cole ou digite de novo aqui embaixo.",
+      "en": "I couldn't find that Pix key. Check the key and paste or type it again below.",
+      "status": "approved",
+      "source": "27 Nov: invalid key (Pix always shows the holder of a valid key)",
+      "approved": "2026-11-28 (user)"
+    },
+    "F_pause_ransom": {
+      "pt": "Telas que dizem que seu celular foi invadido e pedem um Pix para devolver seus arquivos são golpe. Um Pix não pode ser desfeito, e pagar não traz nada de volta. Não pague. Ligue para alguém de confiança ou para a polícia.",
+      "en": "Screens that say your phone was hacked and ask for a Pix to get your files back are a scam. A Pix can't be undone, and paying brings nothing back. Don't pay. Call someone you trust, or the police.",
+      "status": "draft",
+      "source": "exhibition 11 Dec 2026",
+      "note": "new for the exhibition; not part of the 24 Nov test"
+    }
+  },
+  "notes_pt": {
+    "_note": "NOT USED: app.js hard-codes these notes. Kept in sync with app.js for reference (25 Nov).",
+    "N_newpayee": "Aviso: primeira vez para {nome}. Você escolheu: {escolha}.",
+    "N_newpayee_noname": "Aviso: pessoa nova. Você escolheu: {escolha}.",
+    "N_pause_bank": "Pausa: o Itaú nunca pede Pix. Você escolheu: {escolha}.",
+    "N_pause_family": "Pausa: ligar para o número antigo. Você escolheu: {escolha}."
+  }
+}

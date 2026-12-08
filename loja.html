@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Doces Olivia</title>
+<link rel="icon" href="data:,">
+<!-- Store Pix sign opened by the two "PIX" stand QR codes.
+     loja.html?v=today -> today.html (Itaú today, Portuguese, no voice)
+     loja.html?v=final -> final.html (chat probe, English voice)
+     The key is passed in the link as clip=; the visitor's real clipboard is never touched. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #2b2b2b; font-family: "Segoe UI", Roboto, system-ui, sans-serif; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .ph { position: absolute; left: 0; top: 0; width: 360px; height: 800px; transform-origin: 0 0; border-radius: 28px; overflow: hidden; background: #FFF8F0; box-shadow: 0 2px 18px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+  .status { height: 32px; flex: none; font-size: 13px; font-weight: 600; padding: 8px 20px 0; display: flex; justify-content: space-between; background: #5B2E1F; color: #fff; }
+  .hdr { flex: none; background: #5B2E1F; color: #FFE9D6; text-align: center; padding: 18px 16px 22px; }
+  .hdr h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 40px; font-weight: 700; letter-spacing: .5px; color: #fff; }
+  .hdr p { margin: 4px 0 0; font-size: 15px; }
+  .body { flex: 1; padding: 16px; overflow: auto; }
+  .menu { display: flex; gap: 12px; }
+  .item { flex: 1; background: #fff; border-radius: 16px; padding: 12px 8px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .ball { width: 70px; height: 70px; border-radius: 50%; margin: 4px auto 8px; position: relative; }
+  .brig { background: radial-gradient(circle at 35% 30%, #6b3a26, #3a1d12 70%); }
+  .brig i { position: absolute; width: 7px; height: 3px; border-radius: 2px; background: #1c0d07; }
+  .beij { background: radial-gradient(circle at 35% 30%, #fff, #f1e9dc 70%); border: 1px solid #e7dccb; }
+  .beij i { position: absolute; width: 6px; height: 2px; border-radius: 2px; background: #d9cdb8; }
+  .beij b { position: absolute; left: 31px; top: -6px; width: 8px; height: 14px; border-radius: 3px; background: #4a2a16; }
+  .item .nm { font-weight: 700; font-size: 18px; color: #3a1d12; }
+  .item .pr { font-size: 17px; color: #8a4b2f; margin-top: 2px; }
+  .pix { margin-top: 16px; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .pix .t { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #1a1a1a; }
+  .pix .t svg { width: 34px; height: 34px; }
+  .pix .l { margin-top: 12px; font-size: 13px; color: #666; }
+  .pix .k { font-size: 24px; font-weight: 700; letter-spacing: .3px; margin-top: 2px; }
+  .pix .who { font-size: 14px; color: #666; margin-top: 2px; }
+  .btn { width: 100%; height: 60px; border-radius: 30px; border: 0; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font-family: inherit; touch-action: manipulation; margin-top: 12px; }
+  .copy { background: #1a1a1a; color: #fff; }
+  .copy.ok { background: #0B7A43; }
+  .copy svg { width: 24px; height: 24px; }
+  .open { background: #EC7000; color: #fff; }
+  .hint { text-align: center; font-size: 13px; color: #8a7f76; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="stage"><div class="ph" id="ph">
+  <div class="status"><span id="clock"></span><span>▮▮▮ 🔋</span></div>
+  <div class="hdr"><h1>Doces Olivia</h1><p>Doces caseiros · Pague com Pix</p></div>
+  <div class="body">
+    <div class="menu">
+      <div class="item"><div class="ball brig"><i style="left:20px;top:18px;transform:rotate(30deg)"></i><i style="left:40px;top:14px;transform:rotate(-20deg)"></i><i style="left:30px;top:32px;transform:rotate(70deg)"></i><i style="left:48px;top:36px;transform:rotate(10deg)"></i><i style="left:16px;top:40px;transform:rotate(-50deg)"></i></div><div class="nm">Brigadeiro</div><div class="pr">R$ 3</div></div>
+      <div class="item"><div class="ball beij"><b></b><i style="left:18px;top:24px;transform:rotate(30deg)"></i><i style="left:42px;top:20px;transform:rotate(-20deg)"></i><i style="left:30px;top:40px;transform:rotate(70deg)"></i><i style="left:50px;top:42px;transform:rotate(10deg)"></i></div><div class="nm">Beijinho</div><div class="pr">R$ 3</div></div>
+    </div>
+    <div class="pix">
+      <div class="t"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#32BCAD"><rect x="15" y="3" width="10" height="10" rx="2" transform="rotate(45 20 8)"/><rect x="15" y="27" width="10" height="10" rx="2" transform="rotate(45 20 32)"/><rect x="3" y="15" width="10" height="10" rx="2" transform="rotate(45 8 20)"/><rect x="27" y="15" width="10" height="10" rx="2" transform="rotate(45 32 20)"/></g></svg>Pague com Pix</div>
+      <div class="l">Chave Pix (celular)</div>
+      <div class="k" id="key"></div>
+      <div class="who" id="who"></div>
+      <button class="btn copy" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span>Copiar chave</span></button>
+    </div>
+    <button class="btn open" id="open" type="button">Abrir o app do banco</button>
+    <div class="hint">Copy the key, then open the bank app.</div>
+  </div>
+</div></div>
+<script>
+  const STORE = { key: '(11) 94521-3380', who: 'Doces Olivia · Nubank' };
+  const v = new URLSearchParams(location.search).get('v') === 'final' ? 'final' : 'today';
+  let copied = false;
+  const $ = (id) => document.getElementById(id);
+  $('key').textContent = STORE.key; $('who').textContent = STORE.who;
+  const d = new Date(); $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  $('copy').addEventListener('click', () => {
+    copied = true;
+    const b = $('copy'); b.classList.add('ok');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span>Copiado</span>';
+  });
+  $('open').addEventListener('click', () => {
+    const clip = copied ? '&clip=' + encodeURIComponent(STORE.key) : '';
+    location.href = v === 'final' ? 'final.html?s=LOJA&voice=en' + clip : 'today.html?s=LOJA' + clip;
+  });
+  const ph = $('ph'), stage = $('stage');
+  function fit() { const de = document.documentElement, sc = Math.min((de.clientWidth || innerWidth) / 360, (de.clientHeight || innerHeight) / 800, 1.7) * 0.98; ph.style.transform = `scale(${sc})`; stage.style.width = 360 * sc + 'px'; stage.style.height = 800 * sc + 'px'; }
+  addEventListener('resize', fit); fit(); requestAnimationFrame(fit); setTimeout(fit, 300); addEventListener('load', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+</script>
+</body>
+</html>

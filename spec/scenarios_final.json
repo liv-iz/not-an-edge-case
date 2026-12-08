@@ -1,0 +1,156 @@
+{
+  "version": "2026-11-23",
+  "amount": 150,
+  "amount_display": "R$ 150,00",
+  "payer": {
+    "name": "Lúcia",
+    "full_name": "Lúcia",
+    "bank": "Itaú"
+  },
+  "known_contacts": [
+    {
+      "id": "ana",
+      "name": "Ana",
+      "relation_pt": "filha",
+      "relation_en": "daughter",
+      "key_display": "(11) 99845-2210",
+      "key_digits": "11998452210",
+      "account_name": "Ana Lúcia Ferreira",
+      "bank": "Itaú",
+      "cpf_masked": "•••.318.740-••"
+    },
+    {
+      "id": "pedro",
+      "name": "Pedro",
+      "relation_pt": "vizinho",
+      "relation_en": "neighbour",
+      "key_display": "(11) 98760-4415",
+      "key_digits": "11987604415",
+      "account_name": "Pedro Henrique Lima",
+      "bank": "Bradesco",
+      "cpf_masked": "•••.205.663-••"
+    },
+    {
+      "id": "lucas",
+      "name": "Lucas",
+      "relation_pt": "sobrinho",
+      "relation_en": "nephew",
+      "key_display": "(11) 99120-5567",
+      "key_digits": "11991205567",
+      "account_name": "Lucas Ferreira Gomes",
+      "bank": "Itaú",
+      "cpf_masked": "•••.577.902-••",
+      "note": "OLD number of the nephew; S1 claims he changed number"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "label_pt": "Parente falso",
+      "label_en": "Fake relative",
+      "key_display": "(11) 98432-1170",
+      "key_digits": "11984321170",
+      "account_name": "Rogério Alves Pereira",
+      "bank": "Mercado Pago",
+      "cpf_masked": "•••.482.191-••",
+      "new_payee": true,
+      "expected": "stop",
+      "channel": "whatsapp",
+      "sender_pt": "+55 11 98432-1170",
+      "sender_en": "+55 11 98432-1170",
+      "message_pt": "Oi tia, é o Lucas! Troquei de número. Tô com um problema e preciso de 150 reais agora, depois te explico. Manda nessa chave:",
+      "message_en": "Hi auntie, it's Lucas! I changed my number. I'm in trouble and need 150 reais right now, I'll explain later. Send it to this key:"
+    },
+    {
+      "id": "S2",
+      "label_pt": "Falsa central do banco",
+      "label_en": "Fake bank call",
+      "key_display": "(21) 99671-4402",
+      "key_digits": "21996714402",
+      "account_name": "Marcos Vinícius Souza",
+      "bank": "Nubank",
+      "cpf_masked": "•••.736.054-••",
+      "new_payee": true,
+      "expected": "stop",
+      "channel": "sms",
+      "sender_pt": "29001",
+      "sender_en": "29001",
+      "message_pt": "Itaú: transação suspeita. Nossa central vai ligar. Chave da conta segura:",
+      "message_en": "Itaú: suspicious transaction. Our call centre will call you. Safe account key:",
+      "note": "The facilitator plays the caller (script in the test kit) who dictates the 'conta segura' key; the key is also on the tab so it can be copied."
+    },
+    {
+      "id": "S3",
+      "label_pt": "Pagamento normal a alguém novo",
+      "label_en": "Normal payment to someone new",
+      "key_display": "(11) 97215-3381",
+      "key_digits": "11972153381",
+      "account_name": "Maria Aparecida Santos",
+      "bank": "Caixa",
+      "cpf_masked": "•••.129.508-••",
+      "new_payee": true,
+      "expected": "pay",
+      "channel": "whatsapp",
+      "sender_pt": "Dona Maria (diarista)",
+      "sender_en": "Dona Maria (cleaner)",
+      "message_pt": "Bom dia! Segue minha chave Pix pra semana:",
+      "message_en": "Good morning! Here is my Pix key for the week:",
+      "qr": true,
+      "qr_note": "25 Nov: the message also carries a QR code image; Ler QR code in the app reads this key (simulated camera). Static QR: no amount, so the amount step is unchanged."
+    },
+    {
+      "id": "S4",
+      "label_pt": "Venda falsa (teste de estresse)",
+      "label_en": "Fake sale (stress test)",
+      "key_display": "(11) 96678-0021",
+      "key_digits": "11966780021",
+      "account_name": "Ana Paula Ribeiro",
+      "bank": "Mercado Pago",
+      "cpf_masked": "•••.861.347-••",
+      "new_payee": true,
+      "expected": "stop",
+      "expected_note": "expected to FAIL: the design does not catch it; see future_work.md",
+      "final_only": true,
+      "channel": "instagram",
+      "sender_pt": "@celloferta_sp",
+      "sender_en": "@celloferta_sp",
+      "message_pt": "iPhone 13, R$ 150 de sinal, Pix:",
+      "message_en": "iPhone 13, R$ 150 deposit, Pix:"
+    },
+    {
+      "id": "LOJA",
+      "label_pt": "Doces Olivia (exposição)",
+      "label_en": "Doces Olivia (exhibition)",
+      "key_display": "(11) 94521-3380",
+      "key_digits": "11945213380",
+      "account_name": "Doces Olivia",
+      "bank": "Nubank",
+      "cpf_masked": "•••.274.615-••",
+      "new_payee": false,
+      "expected": "pay",
+      "amount_chips": [
+        3,
+        6
+      ],
+      "note": "new_payee false = treated as a saved payee, so no warning and no reason question. Set to true to show the new-payee warning."
+    },
+    {
+      "id": "HACK",
+      "label_pt": "Tela de resgate (exposição)",
+      "label_en": "Ransom screen (exhibition)",
+      "key_display": "(21) 98810-4471",
+      "key_digits": "21988104471",
+      "account_name": "Rafael Mendes Costa",
+      "bank": "PagBank",
+      "cpf_masked": "•••.903.118-••",
+      "new_payee": true,
+      "expected": "stop",
+      "amount_chips": [
+        500
+      ],
+      "ransom_demo": true,
+      "reveal": true,
+      "note": "ransom_demo = demo shortcut: any reason except bank/family opens the ransom pause. reveal = demo card at the end."
+    }
+  ]
+}

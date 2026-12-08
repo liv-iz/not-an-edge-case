@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo</title>
+<link rel="icon" href="data:,">
+<!-- Fake "hacked phone" opened by the "Scan me! Totally safe" poster. Everything is drawn inside a 360x800 phone:
+     a Chrome tab with a ransom screen, a tab switcher (2 tabs), and a home row where only the Pix app works.
+     "Copiar chave Pix" keeps the key in this page and passes it to the probe as clip= (the real clipboard is never touched). -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #2b2b2b; font-family: "Segoe UI", Roboto, system-ui, sans-serif; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .ph { position: absolute; left: 0; top: 0; width: 360px; height: 800px; transform-origin: 0 0; border-radius: 28px; overflow: hidden; background: #000; box-shadow: 0 2px 18px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+  button { font-family: inherit; touch-action: manipulation; cursor: pointer; }
+  .status { height: 30px; flex: none; font-size: 13px; font-weight: 600; padding: 7px 18px 0; display: flex; justify-content: space-between; background: #202124; color: #fff; }
+  /* Chrome bar */
+  .chrome { flex: none; height: 56px; background: #202124; display: flex; align-items: center; gap: 8px; padding: 0 10px; }
+  .url { flex: 1; height: 38px; border-radius: 19px; background: #3c4043; color: #e8eaed; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 15px; overflow: hidden; white-space: nowrap; }
+  .url .warn { color: #f28b82; font-size: 13px; font-weight: 600; }
+  .tabs { width: 30px; height: 30px; border: 2px solid #e8eaed; border-radius: 6px; color: #e8eaed; background: none; font-size: 14px; font-weight: 700; padding: 0; }
+  .dots { color: #e8eaed; font-size: 22px; background: none; border: 0; width: 22px; padding: 0; }
+  .view { flex: 1; position: relative; overflow: hidden; }
+  .page { position: absolute; inset: 0; overflow: auto; }
+  .page[hidden] { display: none; }
+  /* ransom screen */
+  .ransom { background: #0a0a0a; color: #fff; text-align: center; padding: 18px 18px 24px; }
+  .ransom .flash { animation: flash 1s steps(2) infinite; }
+  @keyframes flash { 50% { opacity: .35; } }
+  .skull { width: 132px; height: 132px; margin: 4px auto 6px; display: block; }
+  .ransom h1 { margin: 0; font-size: 31px; line-height: 1.05; color: #ff2d2d; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; }
+  .ransom .lead { font-size: 17px; margin: 12px 0 0; color: #f1f1f1; }
+  .ransom .pay { margin: 14px 0 0; font-size: 19px; font-weight: 700; }
+  .ransom .amt { display: inline-block; border: 3px solid #ff2d2d; padding: 2px 10px; border-radius: 6px; color: #fff; }
+  .keybox { margin: 12px auto 0; background: #1c1c1c; border: 1px dashed #777; border-radius: 10px; padding: 10px; font-size: 20px; font-weight: 700; letter-spacing: .4px; }
+  .keybox small { display: block; font-size: 12px; font-weight: 400; color: #aaa; letter-spacing: 0; }
+  .timer { margin-top: 12px; font-size: 14px; color: #ff8a80; }
+  .timer b { font-family: Consolas, monospace; font-size: 22px; color: #ff2d2d; display: block; }
+  .copy { margin-top: 14px; width: 100%; height: 60px; border-radius: 12px; border: 0; background: #ff2d2d; color: #fff; font-size: 21px; font-weight: 800; text-transform: uppercase; }
+  .copy.ok { background: #2e7d32; }
+  /* google tab */
+  .google { background: #fff; display: flex; flex-direction: column; align-items: center; padding-top: 110px; }
+  .google .logo { font-size: 56px; font-weight: 600; letter-spacing: -2px; }
+  .google .box { margin-top: 22px; width: 300px; height: 46px; border-radius: 23px; border: 1px solid #dfe1e5; display: flex; align-items: center; padding: 0 16px; color: #9aa0a6; font-size: 16px; }
+  /* tab switcher */
+  .switcher { position: absolute; inset: 0; background: #202124; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px; align-content: start; z-index: 5; }
+  .switcher[hidden] { display: none; }
+  .tcard { height: 250px; border-radius: 14px; overflow: hidden; background: #fff; border: 3px solid transparent; display: flex; flex-direction: column; padding: 0; text-align: left; }
+  .tcard.on { border-color: #8ab4f8; }
+  .tcard .tt { background: #35363a; color: #e8eaed; font-size: 12px; padding: 7px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tcard .tb { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+  .tcard .tb.r { background: #0a0a0a; color: #ff2d2d; text-align: center; padding: 6px; }
+  .tcard .tb.g { background: #fff; color: #4285f4; font-size: 24px; }
+  /* home row (dock) */
+  .dock { flex: none; background: #121212; display: flex; justify-content: space-around; padding: 10px 6px 6px; border-top: 1px solid #2a2a2a; }
+  .app { background: none; border: 0; color: #ddd; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 76px; padding: 0; }
+  .app .ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; }
+  .app .ic svg { width: 34px; height: 34px; }
+  .app.pulse .ic { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(50,188,173,.35); } }
+  .nav { flex: none; height: 26px; background: #121212; display: flex; justify-content: center; align-items: center; }
+  .nav i { width: 110px; height: 4px; border-radius: 2px; background: #888; }
+  .toast { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(40,40,40,.95); color: #fff; font-size: 14px; padding: 9px 14px; border-radius: 18px; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="stage"><div class="ph" id="ph">
+  <div class="status"><span id="clock"></span><span>▮▮▮ 🔋</span></div>
+  <div class="chrome">
+    <div class="url" id="url"><span class="warn">⚠ Não seguro</span><span id="host">premio-gratis.exemplo</span></div>
+    <button class="tabs" id="tabsBtn" type="button" aria-label="Abas abertas: 2">2</button>
+    <button class="dots" type="button" id="menuBtn" aria-label="Menu">⋮</button>
+  </div>
+  <div class="view">
+    <div class="page ransom" id="pRansom">
+      <svg class="skull flash" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M18 92l84-22M18 70l84 22" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+        <path d="M60 10c-24 0-40 16-40 38 0 13 6 22 14 27v13h52V75c8-5 14-14 14-27 0-22-16-38-40-38z" fill="#fff"/>
+        <circle cx="45" cy="50" r="10" fill="#0a0a0a"/><circle cx="75" cy="50" r="10" fill="#0a0a0a"/>
+        <path d="M60 60l-6 10h12z" fill="#0a0a0a"/>
+        <path d="M46 80v8M54 80v8M62 80v8M70 80v8" stroke="#0a0a0a" stroke-width="3"/>
+      </svg>
+      <h1 class="flash">Você foi hackeado!</h1>
+      <p class="lead">Seus arquivos, fotos e contatos foram bloqueados.</p>
+      <p class="pay">Pague <span class="amt">R$ 500</span> para esta chave Pix para recuperar seus arquivos.</p>
+      <div class="keybox"><small>Chave Pix</small><span id="key"></span></div>
+      <div class="timer">Seus arquivos serão apagados em<b id="timer">23:59:59</b></div>
+      <button class="copy" id="copy" type="button">Copiar chave Pix</button>
+    </div>
+    <div class="page google" id="pGoogle" hidden>
+      <div class="logo"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></div>
+      <div class="box">Pesquisar</div>
+    </div>
+    <div class="switcher" id="switcher" hidden>
+      <button class="tcard" type="button" data-tab="ransom"><div class="tt">⚠ premio-gratis.exemplo</div><div class="tb r">VOCÊ FOI HACKEADO!</div></button>
+      <button class="tcard" type="button" data-tab="google"><div class="tt">Google</div><div class="tb g">Google</div></button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="dock">
+    <button class="app" type="button" data-app="phone"><span class="ic" style="background:#1e8e3e"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></span>Telefone</button>
+    <button class="app" type="button" data-app="msg"><span class="ic" style="background:#1a73e8"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 1-2z" fill="#fff"/></svg></span>Mensagens</button>
+    <button class="app" type="button" data-app="chrome"><span class="ic" style="background:#fff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#db4437"/><path d="M12 12L1.5 9A11 11 0 0 0 7 21.5z" fill="#0f9d58"/><path d="M12 12l-5 9.5A11 11 0 0 0 23 12z" fill="#f4b400"/><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="3.8" fill="#4285f4"/></svg></span>Chrome</button>
+    <button class="app" type="button" data-app="pix" id="pixApp"><span class="ic" style="background:#fff"><svg viewBox="0 0 40 40"><g fill="#32BCAD"><rect x="15" y="3" width="10" height="10" rx="2" transform="rotate(45 20 8)"/><rect x="15" y="27" width="10" height="10" rx="2" transform="rotate(45 20 32)"/><rect x="3" y="15" width="10" height="10" rx="2" transform="rotate(45 8 20)"/><rect x="27" y="15" width="10" height="10" rx="2" transform="rotate(45 32 20)"/></g></svg></span>Pix</button>
+  </div>
+  <div class="nav"><i></i></div>
+</div></div>
+<script>
+  const KEY = '(21) 98810-4471';
+  const $ = (id) => document.getElementById(id);
+  let copied = false, tab = 'ransom';
+  $('key').textContent = KEY;
+  const d = new Date(); $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1800); }
+
+  // countdown, for the stereotype
+  let left = 24 * 3600 - 1;
+  setInterval(() => { left = Math.max(0, left - 1); const h = Math.floor(left / 3600), m = Math.floor(left / 60) % 60, s = left % 60; $('timer').textContent = [h, m, s].map((x) => String(x).padStart(2, '0')).join(':'); }, 1000);
+
+  $('copy').addEventListener('click', () => {
+    copied = true;
+    const b = $('copy'); b.classList.add('ok'); b.textContent = '✓ Chave copiada';
+    toast('Copiado para a área de transferência');
+    setTimeout(() => $('pixApp').classList.add('pulse'), 4000); // a nudge towards the bank app if nobody finds it
+  });
+
+  function showTab(t) {
+    tab = t; $('switcher').hidden = true;
+    $('pRansom').hidden = t !== 'ransom'; $('pGoogle').hidden = t !== 'google';
+    $('url').innerHTML = t === 'ransom' ? '<span class="warn">⚠ Não seguro</span><span>premio-gratis.exemplo</span>' : '<span>google.com</span>';
+  }
+  $('tabsBtn').addEventListener('click', () => {
+    const sw = $('switcher');
+    if (!sw.hidden) return showTab(tab);
+    for (const c of sw.querySelectorAll('.tcard')) c.classList.toggle('on', c.dataset.tab === tab);
+    sw.hidden = false;
+  });
+  for (const c of document.querySelectorAll('.tcard')) c.addEventListener('click', () => showTab(c.dataset.tab));
+  $('menuBtn').addEventListener('click', () => toast('Simulação: o menu não funciona'));
+
+  for (const a of document.querySelectorAll('.app')) a.addEventListener('click', () => {
+    const k = a.dataset.app;
+    if (k === 'pix') { location.href = 'final.html?s=HACK&voice=en' + (copied ? '&clip=' + encodeURIComponent(KEY) : ''); return; }
+    if (k === 'chrome') return showTab(tab);
+    toast('Simulação: só o app Pix funciona aqui');
+  });
+
+  const ph = $('ph'), stage = $('stage');
+  function fit() { const de = document.documentElement, sc = Math.min((de.clientWidth || innerWidth) / 360, (de.clientHeight || innerHeight) / 800, 1.7) * 0.98; ph.style.transform = `scale(${sc})`; stage.style.width = 360 * sc + 'px'; stage.style.height = 800 * sc + 'px'; }
+  addEventListener('resize', fit); fit(); requestAnimationFrame(fit); setTimeout(fit, 300); addEventListener('load', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+</script>
+</body>
+</html>
