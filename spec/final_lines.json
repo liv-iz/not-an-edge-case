@@ -191,11 +191,18 @@
       "approved": "2026-11-28 (user)"
     },
     "F_pause_ransom": {
-      "pt": "Telas que dizem que seu celular foi invadido e pedem um Pix para devolver seus arquivos são golpe. Um Pix não pode ser desfeito, e pagar não traz nada de volta. Não pague. Ligue para alguém de confiança ou para a polícia.",
-      "en": "Screens that say your phone was hacked and ask for a Pix to get your files back are a scam. A Pix can't be undone, and paying brings nothing back. Don't pay. Call someone you trust, or the police.",
-      "status": "draft",
+      "pt": "Quem pede Pix para devolver seus arquivos é golpista. Muitas vezes é só uma página tentando assustar você. Pagar não traz nada de volta, e um Pix não pode ser desfeito.",
+      "en": "Anyone asking for a Pix to give your files back is a scammer. Often it is just a web page trying to scare you. Paying brings nothing back, and a Pix can not be undone.",
+      "status": "approved",
       "source": "exhibition 11 Dec 2026",
-      "note": "new for the exhibition; not part of the 24 Nov test"
+      "note": "new for the exhibition; not part of the 24 Nov test; rewritten 9 Dec"
+    },
+    "F_cancelled_ransom": {
+      "pt": "Pix cancelado. O dinheiro continua na sua conta. Veja o que fazer agora.",
+      "en": "Pix cancelled. Your money is still in your account. Here is what to do now. Close the page that showed the warning. Do not give passwords or codes to anyone. If you already paid or gave a password, talk to Itaú now. The sooner, the better the chance of getting the money back. And file a police report. Most states let you do it online.",
+      "status": "approved",
+      "source": "exhibition 11 Dec 2026",
+      "note": "hack path only, followed by the next-steps card"
     }
   },
   "notes_pt": {

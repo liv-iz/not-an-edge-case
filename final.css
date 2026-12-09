@@ -233,3 +233,10 @@ html, body { margin: 0; overflow-x: hidden; background: #d9d6d2; color: var(--in
 .card.reveal .sub { margin-top: 8px; color: #333; }
 .card.reveal .sub.en { color: var(--mut); font-style: italic; }
 .card.reveal a.btn { display: flex; align-items: center; justify-content: center; margin-top: 12px; text-decoration: none; min-height: 48px; }
+
+/* exhibition: next steps after a ransom screen */
+.card.nextsteps .nm { font-size: 18px; margin-bottom: 6px; }
+.card.nextsteps .ln { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid #eee; font-size: 16px; line-height: 1.35; }
+.card.nextsteps .ln:first-of-type { border-top: 0; }
+.card.nextsteps .ln img { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.card.nextsteps .btn { width: 100%; margin-top: 10px; min-height: 48px; }

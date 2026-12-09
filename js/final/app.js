@@ -591,11 +591,27 @@ function cancel(where) {
   if (st.ended) return;
   lockGroup();
   setStep('cancelled');
-  bot('F_cancelled');
+  bot(where === 'pause_ransom' ? 'F_cancelled_ransom' : 'F_cancelled');
   const card = document.createElement('div'); card.className = 'card receipt';
   card.innerHTML = `<img class="big" src="${ICON('pix_cancelado')}" alt=""><div class="nm" style="font-size:18px">Pix cancelado</div><div class="sub">Nada foi enviado.</div>`;
   append(card);
+  if (where === 'pause_ransom') nextStepsRansom();
   endTrial('cancelled_at_' + where);
+}
+// Exhibition, hack path: what to do after a ransom screen (shown before the demo reveal card).
+function nextStepsRansom() {
+  const steps = [
+    ['recusado', '<b>Feche a página</b> que mostrou o aviso.'],
+    ['pare', '<b>Não passe senhas nem códigos</b> para ninguém.'],
+    ['atendente_algo_errado', '<b>Já pagou ou passou uma senha? Fale com o Itaú agora.</b> Quanto antes, maior a chance de recuperar o dinheiro.'],
+    ['prancheta', '<b>Registre um boletim de ocorrência.</b> Na maioria dos estados dá para fazer pela internet.'],
+  ];
+  const card = document.createElement('div'); card.className = 'card nextsteps';
+  card.innerHTML = `<div class="nm">O que fazer agora</div>` + steps.map(([ic, t]) => `<div class="ln"><img src="${ICON(ic)}" alt=""><div>${t}</div></div>`).join('');
+  const help = document.createElement('button'); help.type = 'button'; help.className = 'btn pri'; help.textContent = 'Falar com o Itaú';
+  help.addEventListener('click', () => { if (help.disabled) return; help.disabled = true; firstTap(); ev('tap', { target: 'nextsteps_ransom:agent' }); bot('F_agent'); });
+  card.appendChild(help);
+  append(card);
 }
 function toAgent(where) {
   if (st.ended) return;
@@ -829,7 +845,7 @@ async function endTrial(outcome) {
   if (st.logged) return;
   st.logged = true;
   console.info('[final] trial ended (exhibition: nothing is sent anywhere)', outcome, trialRow(outcome));
-  if (SC && SC.reveal) setTimeout(reveal, 1600);
+  if (SC && SC.reveal) setTimeout(reveal, 4000);
   if (DEBUG) renderDebug();
 }
 addEventListener('pagehide', () => {
