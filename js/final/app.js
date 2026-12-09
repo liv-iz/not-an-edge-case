@@ -198,9 +198,30 @@ function withIcon(b, icon) {
 function disableAll(container) { for (const b of container.querySelectorAll('button')) b.disabled = true; }
 
 // ---------- flow ----------
+// Exhibition demo tips (scenarios with "hints": true). Shown outside the app UI, in English, so visitors know what to try next.
+const HINTS = {
+  home: ['Tap the Pix tile to pay the “hacker”.', '#pixTile'],
+  who: ['Tap “Colar chave” to paste the key you copied.', 'colar'],
+  newpayee: ['A first-time payee. Tap “Sim, continuar” to see what comes next.'],
+  amount: ['Pick R$ 500, the ransom.'],
+  reason: ['Tell it why you are paying. Type or say “my phone was hacked”, or tap a reason.'],
+  pause_ransom: ['This is the new warning. Tap “Cancelar Pix”, or try “Continuar mesmo assim”.'],
+  readback: ['You kept going. In real life this money would be gone for good.'],
+};
+function updateHint(s) {
+  if (!SC || !SC.hints) return;
+  let tip = document.getElementById('demoTip');
+  if (!tip) { tip = document.createElement('div'); tip.id = 'demoTip'; tip.className = 'demo-tip'; tip.innerHTML = '<small>Demo tip</small><span></span>'; (document.getElementById('phoneBox') || document.body).appendChild(tip); }
+  document.querySelectorAll('.demo-hl').forEach((e) => e.classList.remove('demo-hl'));
+  const h = !st.ended && HINTS[s];
+  tip.hidden = !h; if (!h) return;
+  tip.querySelector('span').textContent = h[0];
+  if (h[1]) setTimeout(() => { const t = h[1].startsWith('#') ? document.querySelector(h[1]) : [...document.querySelectorAll('button')].filter((b) => !b.disabled && /Colar chave/.test(b.textContent)).pop(); if (t && st.step === s) t.classList.add('demo-hl'); }, 400);
+}
 function setStep(s) {
   if (st.step !== s) { ev('step', { to: s }); stepLog('step:' + s); }
   st.step = s;
+  updateHint(s);
   const lockBar = ['password', 'done', 'cancelled', 'agent'].includes(s) || st.ended;
   el.bar.classList.toggle('locked', lockBar);
   el.txt.disabled = lockBar;
@@ -958,6 +979,7 @@ async function boot() {
   } catch (e) { console.warn('[final] scenarios_final.json missing, using the spec table', e.message); }
   SC = (DATA.scenarios || []).find((s) => String(s.id).toUpperCase() === SC_ID) || null;
   if (!SC) console.warn('[final] unknown scenario', SC_ID);
+  setTimeout(() => updateHint(st.step), 800);
   voice = createVoice(VOICE, { log: (type, data) => ev(type, data) });
   stt = createStt(VOICE);
   build();

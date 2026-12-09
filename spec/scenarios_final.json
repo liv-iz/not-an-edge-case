@@ -151,7 +151,8 @@
       ],
       "ransom_demo": true,
       "reveal": true,
-      "note": "ransom_demo = demo shortcut: any reason except bank/family opens the ransom pause. reveal = demo card at the end."
+      "note": "ransom_demo = demo shortcut: any reason except bank/family opens the ransom pause. reveal = demo card at the end.",
+      "hints": true
     }
   ]
 }
